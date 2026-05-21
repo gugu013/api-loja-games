@@ -1,0 +1,22 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Plataforma {
+  id    Int    @id @default(autoincrement())
+  nome  String @unique
+  jogos Jogo[] // Relação: Uma plataforma tem vários jogos
+}
+
+model Jogo {
+  id           Int        @id @default(autoincrement())
+  titulo       String
+  preco        Float
+  estoque      Int
+  plataformaId Int
+  plataforma   Plataforma @relation(fields: [plataformaId], references: [id])
+}
